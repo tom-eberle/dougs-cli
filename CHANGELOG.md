@@ -9,7 +9,7 @@ All notable changes to this project are documented here. The format follows
 ### Added
 - `ventilate` plan steps fill an empty e-commerce ventilation (`dispatch:ecommerce:salesChannel`)
   with exempt service sales (inside / outside the EU) and commissions by payment processor, check
-  `net` = sales − fees to the cent, wait for Dougs' asynchronous recompute of the net, optionally
+  `net` = sales − fees to the cent, wait for Dougs' asynchronous recompute of the net (up to 3 min), optionally
   validate, and verify by re-reading. Interrupted runs resume without duplicate lines.
 - Breakdowns expose `paymentsProcessorId` (e-commerce commission lines).
 
