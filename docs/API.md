@@ -206,8 +206,8 @@ sales; commissions get an `exemption:outbound:*` reason Dougs sets itself, the s
 editable) and `associationData.paymentsProcessorId` on commissions. Dougs adds and maintains a
 counterpart (`section: "main"`, `isCounterpart`, `isRefund`). **Quirk: asynchronously.** Right
 after the line writes, the operation can read `amount: 0` with no counterpart; a few seconds later
-(live: ~6 s) the counterpart exists and both it and `amount` equal sales − fees. Validating before
-that fails (the lines do not add up). dougs-cli polls the operation (1 s interval, 20 s timeout)
+(live: usually ~6 s, once ~2 min) the counterpart exists and both it and `amount` equal sales − fees. Validating before
+that fails (the lines do not add up). dougs-cli polls the operation (2 s interval, 3 min timeout)
 until the net shows, then validates; on timeout it stops with `NOT_RECOMPUTED`, and re-running the
 plan finishes the job.
 

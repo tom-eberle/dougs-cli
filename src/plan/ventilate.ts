@@ -25,7 +25,7 @@ import {
  * - Dougs maintains the counterpart breakdown (`section: "main"`,
  *   `isCounterpart`) itself, asynchronously: right after the line writes the
  *   operation can have amount 0 and no counterpart at all; a few seconds later
- *   (live: ~6 s) the counterpart exists and both it and the operation amount
+ *   (live: ~6 s, but up to ~2 min seen) the counterpart exists and both it and the operation amount
  *   equal sales − fees. Validating before that is refused (the lines do not add
  *   up), so after writing, the operation is polled until the net is there.
  * - Commission lines get their VAT exemption reason from Dougs (the slot is not
@@ -135,7 +135,7 @@ function counterpartSettled(op: Operation, v: Ventilation): boolean {
  * How long to wait for Dougs' asynchronous recompute of the counterpart after
  * the line writes. Mutable so tests can shorten it.
  */
-export const VENTILATION_POLL = { intervalMs: 1000, timeoutMs: 20_000 };
+export const VENTILATION_POLL = { intervalMs: 2000, timeoutMs: 180_000 };
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
